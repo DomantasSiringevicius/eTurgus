@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { API_URL } from '../config.js'
+import { API_URL } from '../config.ts'
+import type { PagedResult, Shop } from '../types.ts'
 
 function ShopsPage() {
-  const [shops, setShops] = useState([])
+  const [shops, setShops] = useState<Shop[]>([])
   const [error, setError] = useState('')
 
   useEffect(() => {
     fetch(`${API_URL}/api/shops`)
       .then((response) => response.json())
-      .then((data) => setShops(data.items))
+      .then((data: PagedResult<Shop>) => setShops(data.items))
       .catch(() => setError('Nepavyko pasiekti API.'))
   }, [])
 

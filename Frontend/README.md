@@ -1,6 +1,6 @@
 # eTurgus Frontend
 
-Naudotojo sąsaja eTurgus API. Naudojama: React, Vite, React Router.
+Naudotojo sąsaja eTurgus API. Naudojama: React, TypeScript, Vite, React Router.
 
 ## Paleidimas
 
