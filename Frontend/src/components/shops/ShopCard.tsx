@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Shop } from '../../types/shops/Shop.ts'
 
 interface ShopCardProps {
@@ -11,7 +12,9 @@ interface ShopCardProps {
 function ShopCard({ shop, canManage, onSummary, onEdit, onDelete }: ShopCardProps) {
   return (
     <article>
-      <h2>{shop.name}</h2>
+      <h2>
+        <Link to={`/shops/${shop.id}`}>{shop.name}</Link>
+      </h2>
       <p>{shop.description}</p>
       <p>
         {shop.contactEmail} · {shop.contactPhone}
