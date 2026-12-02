@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Product } from '../../types/products/Product.ts'
 import { formatPrice } from '../../utils/formatPrice.ts'
 
@@ -12,7 +13,9 @@ function ProductCard({ product, canManage, onEdit, onDelete }: ProductCardProps)
   return (
     <article>
       <img src={product.pictureUri} alt={product.name} loading="lazy" />
-      <h3>{product.name}</h3>
+      <h3>
+        <Link to={`/shops/${product.shopId}/products/${product.id}`}>{product.name}</Link>
+      </h3>
       <p>{product.description}</p>
       <p>
         <strong>{formatPrice(product.price)}</strong> · {product.quantity > 0 ? `Liko ${product.quantity} vnt.` : 'Išparduota'}
