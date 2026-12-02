@@ -1,0 +1,10 @@
+import type { Link } from './Link.ts'
+
+export interface PagedResult<T> {
+  items: T[]
+  page: number
+  pageSize: number
+  totalCount: number
+  totalPages: number
+  links: Link[]
+}
