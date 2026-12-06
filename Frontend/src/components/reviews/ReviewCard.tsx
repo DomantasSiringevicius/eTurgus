@@ -10,21 +10,23 @@ interface ReviewCardProps {
 
 function ReviewCard({ review, canManage, onEdit, onDelete }: ReviewCardProps) {
   return (
-    <article>
-      <h3>{review.title}</h3>
-      <RatingStars rating={review.rating} />
+    <article className="review-card">
+      <div className="review-card__header">
+        <h3>{review.title}</h3>
+        <RatingStars rating={review.rating} />
+      </div>
       <p>{review.content}</p>
-      <p>— {review.author}</p>
+      <p className="review-card__author">— {review.author}</p>
 
       {canManage && (
-        <>
-          <button type="button" onClick={() => onEdit(review)}>
+        <div className="form-actions">
+          <button type="button" className="button button--secondary button--small" onClick={() => onEdit(review)}>
             Redaguoti
-          </button>{' '}
-          <button type="button" onClick={() => onDelete(review)}>
+          </button>
+          <button type="button" className="button button--danger button--small" onClick={() => onDelete(review)}>
             Ištrinti
           </button>
-        </>
+        </div>
       )}
     </article>
   )

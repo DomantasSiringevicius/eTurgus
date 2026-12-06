@@ -10,16 +10,25 @@ function Pagination({ page, totalPages, onChange }: PaginationProps) {
   }
 
   return (
-    <nav aria-label="Puslapiai">
-      <button type="button" onClick={() => onChange(page - 1)} disabled={page <= 1}>
-        Ankstesnis
+    <nav className="pagination" aria-label="Puslapiai">
+      <button
+        type="button"
+        className="button button--secondary"
+        onClick={() => onChange(page - 1)}
+        disabled={page <= 1}
+      >
+        ← Ankstesnis
       </button>
-      <span>
-        {' '}
-        Puslapis {page} iš {totalPages}{' '}
+      <span className="pagination__info">
+        Puslapis {page} iš {totalPages}
       </span>
-      <button type="button" onClick={() => onChange(page + 1)} disabled={page >= totalPages}>
-        Kitas
+      <button
+        type="button"
+        className="button button--secondary"
+        onClick={() => onChange(page + 1)}
+        disabled={page >= totalPages}
+      >
+        Kitas →
       </button>
     </nav>
   )

@@ -10,27 +10,38 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product, canManage, onEdit, onDelete }: ProductCardProps) {
-  return (
-    <article>
-      <img src={product.pictureUri} alt={product.name} loading="lazy" />
-      <h3>
-        <Link to={`/shops/${product.shopId}/products/${product.id}`}>{product.name}</Link>
-      </h3>
-      <p>{product.description}</p>
-      <p>
-        <strong>{formatPrice(product.price)}</strong> · {product.quantity > 0 ? `Liko ${product.quantity} vnt.` : 'Išparduota'}
-      </p>
+  const productUrl = `/shops/${product.shopId}/products/${product.id}`
 
-      {canManage && (
-        <>
-          <button type="button" onClick={() => onEdit(product)}>
-            Redaguoti
-          </button>{' '}
-          <button type="button" onClick={() => onDelete(product)}>
-            Ištrinti
-          </button>
-        </>
-      )}
+  return (
+    <article className="card">
+      <Link to={productUrl}>
+        <img className="card__image" src={product.pictureUri} alt={product.name} loading="lazy" />
+      </Link>
+      <div className="card__body">
+        <h3 className="card__title">
+          <Link to={productUrl}>{product.name}</Link>
+        </h3>
+        <p className="card__text">{product.description}</p>
+        <p>
+          <span className="card__price">{formatPrice(product.price)}</span>{' '}
+          {product.quantity > 0 ? (
+            <span className="badge">Liko {product.quantity} vnt.</span>
+          ) : (
+            <span className="badge badge--muted">Išparduota</span>
+          )}
+        </p>
+
+        {canManage && (
+          <div className="card__actions">
+            <button type="button" className="button button--secondary button--small" onClick={() => onEdit(product)}>
+              Redaguoti
+            </button>
+            <button type="button" className="button button--danger button--small" onClick={() => onDelete(product)}>
+              Ištrinti
+            </button>
+          </div>
+        )}
+      </div>
     </article>
   )
 }

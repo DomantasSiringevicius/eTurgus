@@ -30,13 +30,15 @@ function ReviewForm({ initialValues, submitLabel, onSubmit, onCancel }: ReviewFo
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
+    <form className="form" onSubmit={handleSubmit}>
+      <div className="form-field">
         <label htmlFor="review-title">Pavadinimas</label>
         <input id="review-title" type="text" value={title} onChange={(e) => setTitle(e.target.value)} required />
       </div>
 
-      <div>
+      <RatingInput value={rating} onChange={setRating} />
+
+      <div className="form-field">
         <label htmlFor="review-content">Atsiliepimas</label>
         <textarea
           id="review-content"
@@ -47,16 +49,20 @@ function ReviewForm({ initialValues, submitLabel, onSubmit, onCancel }: ReviewFo
         />
       </div>
 
-      <RatingInput value={rating} onChange={setRating} />
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
 
-      {error && <p role="alert">{error}</p>}
-
-      <button type="submit" disabled={submitting}>
-        {submitting ? 'Saugoma...' : submitLabel}
-      </button>{' '}
-      <button type="button" onClick={onCancel}>
-        Atšaukti
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="button button--primary" disabled={submitting}>
+          {submitting ? 'Saugoma...' : submitLabel}
+        </button>
+        <button type="button" className="button button--secondary" onClick={onCancel}>
+          Atšaukti
+        </button>
+      </div>
     </form>
   )
 }

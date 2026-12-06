@@ -27,28 +27,32 @@ function LoginPage() {
   }
 
   return (
-    <section>
+    <section className="auth-card">
       <h1>Prisijungimas</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="form" onSubmit={handleSubmit}>
+        <div className="form-field">
           <label htmlFor="email">El. paštas</label>
           <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </div>
 
-        <div>
+        <div className="form-field">
           <label htmlFor="password">Slaptažodis</label>
           <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </div>
 
-        {error && <p role="alert">{error}</p>}
+        {error && (
+          <p className="notice notice--error" role="alert">
+            {error}
+          </p>
+        )}
 
-        <button type="submit" disabled={submitting}>
+        <button type="submit" className="button button--primary" disabled={submitting}>
           {submitting ? 'Jungiamasi...' : 'Prisijungti'}
         </button>
       </form>
 
-      <p>
+      <p className="auth-card__footer">
         Neturite paskyros? <Link to="/register">Registruokitės</Link>
       </p>
     </section>

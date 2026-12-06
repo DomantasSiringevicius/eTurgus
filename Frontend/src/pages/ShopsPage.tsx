@@ -11,7 +11,7 @@ import { canManageShop } from '../permissions/canManageShop.ts'
 import type { PagedResult } from '../types/common/PagedResult.ts'
 import type { Shop } from '../types/shops/Shop.ts'
 
-const PAGE_SIZE = 5
+const PAGE_SIZE = 6
 
 function ShopsPage() {
   const { user } = useAuth()
@@ -72,44 +72,63 @@ function ShopsPage() {
 
   return (
     <section>
-      <h1>Parduotuvės</h1>
+      <div className="page-header">
+        <div>
+          <h1>Parduotuvės</h1>
+          <p className="page-intro">Vietinių ūkininkų ir amatininkų parduotuvės vienoje vietoje.</p>
+        </div>
+        {canCreateShop(user) && (
+          <button type="button" className="button button--primary" onClick={openCreate}>
+            + Nauja parduotuvė
+          </button>
+        )}
+      </div>
 
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error}</p>}
-
-      {canCreateShop(user) && (
-        <button type="button" onClick={openCreate}>
-          Nauja parduotuvė
-        </button>
+      {message && (
+        <p className="notice notice--success" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
       )}
 
-      <form onSubmit={handleSearch} role="search">
-        <label htmlFor="shop-search">Paieška</label>{' '}
-        <input
-          id="shop-search"
-          type="search"
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
-          placeholder="Parduotuvės pavadinimas"
-        />{' '}
-        <button type="submit">Ieškoti</button>
+      <form className="toolbar" onSubmit={handleSearch} role="search">
+        <div className="toolbar__field">
+          <label htmlFor="shop-search">Paieška</label>
+          <input
+            id="shop-search"
+            type="search"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Parduotuvės pavadinimas"
+          />
+        </div>
+        <button type="submit" className="button button--primary">
+          Ieškoti
+        </button>
       </form>
 
-      {!result && !error && <p>Kraunama...</p>}
+      {!result && !error && <p className="loading">Kraunama...</p>}
 
-      {result && result.items.length === 0 && <p>Parduotuvių nerasta.</p>}
+      {result && result.items.length === 0 && <p className="empty-state">Parduotuvių nerasta.</p>}
 
-      {result &&
-        result.items.map((shop) => (
-          <ShopCard
-            key={shop.id}
-            shop={shop}
-            canManage={canManageShop(user, shop)}
-            onSummary={(s) => setSummaryShopId(s.id)}
-            onEdit={openEdit}
-            onDelete={setDeletingShop}
-          />
-        ))}
+      {result && result.items.length > 0 && (
+        <div className="card-grid">
+          {result.items.map((shop) => (
+            <ShopCard
+              key={shop.id}
+              shop={shop}
+              canManage={canManageShop(user, shop)}
+              onSummary={(s) => setSummaryShopId(s.id)}
+              onEdit={openEdit}
+              onDelete={setDeletingShop}
+            />
+          ))}
+        </div>
+      )}
 
       {result && <Pagination page={result.page} totalPages={result.totalPages} onChange={setPage} />}
 

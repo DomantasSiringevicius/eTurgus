@@ -32,14 +32,20 @@ function DeleteReviewModal({ shopId, productId, review, onClose, onDeleted }: De
     <Modal title="Ištrinti atsiliepimą" onClose={onClose}>
       <p>Ar tikrai norite ištrinti atsiliepimą „{review.title}“?</p>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
 
-      <button type="button" onClick={handleDelete} disabled={deleting}>
-        {deleting ? 'Trinama...' : 'Ištrinti'}
-      </button>{' '}
-      <button type="button" onClick={onClose}>
-        Atšaukti
-      </button>
+      <div className="form-actions">
+        <button type="button" className="button button--danger" onClick={handleDelete} disabled={deleting}>
+          {deleting ? 'Trinama...' : 'Ištrinti'}
+        </button>
+        <button type="button" className="button button--secondary" onClick={onClose}>
+          Atšaukti
+        </button>
+      </div>
     </Modal>
   )
 }

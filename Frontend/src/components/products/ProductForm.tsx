@@ -37,13 +37,13 @@ function ProductForm({ initialValues, submitLabel, onSubmit, onCancel }: Product
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
+    <form className="form" onSubmit={handleSubmit}>
+      <div className="form-field">
         <label htmlFor="product-name">Pavadinimas</label>
         <input id="product-name" type="text" value={name} onChange={(e) => setName(e.target.value)} required />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="product-description">Aprašymas</label>
         <textarea
           id="product-description"
@@ -54,7 +54,7 @@ function ProductForm({ initialValues, submitLabel, onSubmit, onCancel }: Product
         />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="product-price">Kaina, €</label>
         <input
           id="product-price"
@@ -67,7 +67,7 @@ function ProductForm({ initialValues, submitLabel, onSubmit, onCancel }: Product
         />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="product-quantity">Kiekis</label>
         <input
           id="product-quantity"
@@ -80,7 +80,7 @@ function ProductForm({ initialValues, submitLabel, onSubmit, onCancel }: Product
         />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="product-picture">Nuotraukos adresas</label>
         <input
           id="product-picture"
@@ -92,16 +92,22 @@ function ProductForm({ initialValues, submitLabel, onSubmit, onCancel }: Product
         />
       </div>
 
-      {pictureUri && <img src={pictureUri} alt="Nuotraukos peržiūra" width={160} />}
+      {pictureUri && <img className="form-preview" src={pictureUri} alt="Nuotraukos peržiūra" />}
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
 
-      <button type="submit" disabled={submitting}>
-        {submitting ? 'Saugoma...' : submitLabel}
-      </button>{' '}
-      <button type="button" onClick={onCancel}>
-        Atšaukti
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="button button--primary" disabled={submitting}>
+          {submitting ? 'Saugoma...' : submitLabel}
+        </button>
+        <button type="button" className="button button--secondary" onClick={onCancel}>
+          Atšaukti
+        </button>
+      </div>
     </form>
   )
 }
