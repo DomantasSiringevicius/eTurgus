@@ -83,13 +83,7 @@ public class AuthController(IMediator mediator) : ControllerBase
             await mediator.Send(new LogoutCommand { RefreshToken = refreshToken });
         }
 
-        Response.Cookies.Delete(RefreshTokenCookie, new CookieOptions
-        {
-            HttpOnly = true,
-            Secure = true,
-            SameSite = SameSiteMode.Strict,
-            Path = "/api/auth"
-        });
+        Response.Cookies.Delete(RefreshTokenCookie, CreateRefreshTokenCookieOptions());
 
         return NoContent();
     }
@@ -113,13 +107,25 @@ public class AuthController(IMediator mediator) : ControllerBase
 
     private void SetRefreshTokenCookie(TokenDto token)
     {
-        Response.Cookies.Append(RefreshTokenCookie, token.RefreshToken, new CookieOptions
+        var options = CreateRefreshTokenCookieOptions();
+        options.Expires = token.RefreshTokenExpiresAt;
+
+        Response.Cookies.Append(RefreshTokenCookie, token.RefreshToken, options);
+    }
+
+    // Frontend ir backend yra skirtinguose domenuose, todel reikia SameSite=None.
+    // Partitioned leidzia slapuka naudoti ir narsyklems, kurios blokuoja treciuju saliu slapukus.
+    private static CookieOptions CreateRefreshTokenCookieOptions()
+    {
+        var options = new CookieOptions
         {
             HttpOnly = true,
             Secure = true,
-            SameSite = SameSiteMode.Strict,
-            Path = "/api/auth",
-            Expires = token.RefreshTokenExpiresAt
-        });
+            SameSite = SameSiteMode.None,
+            Path = "/api/auth"
+        };
+        options.Extensions.Add("Partitioned");
+
+        return options;
     }
 }
