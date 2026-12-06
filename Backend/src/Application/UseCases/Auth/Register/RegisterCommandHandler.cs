@@ -4,7 +4,6 @@ using Backend.Application.Interfaces;
 using Backend.Domain.Entities;
 using Backend.Domain.IRepositories;
 using MediatR;
-using Backend.Application.Exceptions;
 
 namespace Backend.Application.UseCases.Auth.Register;
 
