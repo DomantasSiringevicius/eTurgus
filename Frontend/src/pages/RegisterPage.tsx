@@ -29,21 +29,21 @@ function RegisterPage() {
   }
 
   return (
-    <section>
+    <section className="auth-card">
       <h1>Registracija</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="form" onSubmit={handleSubmit}>
+        <div className="form-field">
           <label htmlFor="email">El. paštas</label>
           <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </div>
 
-        <div>
+        <div className="form-field">
           <label htmlFor="userName">Vardas</label>
           <input id="userName" type="text" value={userName} onChange={(e) => setUserName(e.target.value)} required />
         </div>
 
-        <div>
+        <div className="form-field">
           <label htmlFor="password">Slaptažodis</label>
           <input
             id="password"
@@ -53,24 +53,29 @@ function RegisterPage() {
             minLength={6}
             required
           />
+          <span className="form-hint">Bent 6 simboliai.</span>
         </div>
 
-        <div>
-          <label htmlFor="role">Rolė</label>
+        <div className="form-field">
+          <label htmlFor="role">Noriu</label>
           <select id="role" value={role} onChange={(e) => setRole(e.target.value)}>
-            <option value="Buyer">Pirkėjas</option>
-            <option value="Seller">Pardavėjas</option>
+            <option value="Buyer">Pirkti (pirkėjas)</option>
+            <option value="Seller">Parduoti (pardavėjas)</option>
           </select>
         </div>
 
-        {error && <p role="alert">{error}</p>}
+        {error && (
+          <p className="notice notice--error" role="alert">
+            {error}
+          </p>
+        )}
 
-        <button type="submit" disabled={submitting}>
+        <button type="submit" className="button button--primary" disabled={submitting}>
           {submitting ? 'Registruojama...' : 'Registruotis'}
         </button>
       </form>
 
-      <p>
+      <p className="auth-card__footer">
         Jau turite paskyrą? <Link to="/login">Prisijunkite</Link>
       </p>
     </section>

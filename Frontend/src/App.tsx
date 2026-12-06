@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer.tsx'
 import Navbar from './components/Navbar.tsx'
 import ShopsPage from './pages/ShopsPage.tsx'
 import ShopPage from './pages/ShopPage.tsx'
@@ -10,9 +11,13 @@ import NotFoundPage from './pages/NotFoundPage.tsx'
 function App() {
   return (
     <>
-      <Navbar />
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Navbar />
+        </div>
+      </header>
 
-      <main>
+      <main className="site-main">
         <Routes>
           <Route path="/" element={<ShopsPage />} />
           <Route path="/shops/:shopId" element={<ShopPage />} />
@@ -22,6 +27,8 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+
+      <Footer />
     </>
   )
 }

@@ -17,8 +17,8 @@ function Modal({ title, onClose, children }: ModalProps) {
   }, [])
 
   return (
-    <dialog ref={dialogRef} onClose={onClose}>
-      <h2>{title}</h2>
+    <dialog ref={dialogRef} className="modal" onClose={onClose}>
+      <h2 className="modal__title">{title}</h2>
       {children}
     </dialog>
   )

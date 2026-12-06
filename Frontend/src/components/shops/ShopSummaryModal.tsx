@@ -20,27 +20,31 @@ function ShopSummaryModal({ shopId, onClose }: ShopSummaryModalProps) {
 
   return (
     <Modal title={summary ? summary.name : 'Suvestinė'} onClose={onClose}>
-      {error && <p role="alert">{error}</p>}
-      {!summary && !error && <p>Kraunama...</p>}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
+      {!summary && !error && <p className="loading">Kraunama...</p>}
 
       {summary && (
-        <dl>
+        <dl className="summary-list">
           <dt>Prekių</dt>
           <dd>{summary.productCount}</dd>
-          <dt>Prekių vienetų sandėlyje</dt>
+          <dt>Vienetų sandėlyje</dt>
           <dd>{summary.totalQuantity}</dd>
           <dt>Atsiliepimų</dt>
           <dd>{summary.reviewCount}</dd>
           <dt>Vidutinis įvertinimas</dt>
           <dd>{summary.averageRating === null ? 'Dar nėra' : `${summary.averageRating.toFixed(1)} / 5`}</dd>
-          <dt>Kontaktai</dt>
-          <dd>
-            {summary.contactEmail}, {summary.contactPhone}
-          </dd>
+          <dt>El. paštas</dt>
+          <dd>{summary.contactEmail}</dd>
+          <dt>Telefonas</dt>
+          <dd>{summary.contactPhone}</dd>
         </dl>
       )}
 
-      <button type="button" onClick={onClose}>
+      <button type="button" className="button button--secondary" onClick={onClose}>
         Uždaryti
       </button>
     </Modal>

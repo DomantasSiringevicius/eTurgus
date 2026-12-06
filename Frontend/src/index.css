@@ -1,15 +1,12 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
+@import './styles/variables.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/navbar.css';
+@import './styles/buttons.css';
+@import './styles/forms.css';
+@import './styles/cards.css';
+@import './styles/pages.css';
+@import './styles/feedback.css';
+@import './styles/modal.css';
+@import './styles/pagination.css';
+@import './styles/reviews.css';

@@ -1,0 +1,36 @@
+.modal {
+  width: calc(100% - var(--space-6));
+  max-width: 540px;
+  max-height: calc(100vh - var(--space-7));
+  padding: var(--space-6);
+  border: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.modal::backdrop {
+  background: rgba(31, 42, 35, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.modal__title {
+  margin-bottom: var(--space-4);
+}
+
+.summary-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-5);
+}
+
+.summary-list dt {
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.summary-list dd {
+  margin: 0;
+}

@@ -4,7 +4,7 @@ interface RatingStarsProps {
 
 function RatingStars({ rating }: RatingStarsProps) {
   return (
-    <span role="img" aria-label={`Įvertinimas ${rating} iš 5`}>
+    <span className="stars" role="img" aria-label={`Įvertinimas ${rating} iš 5`}>
       {'★'.repeat(rating)}
       {'☆'.repeat(5 - rating)}
     </span>

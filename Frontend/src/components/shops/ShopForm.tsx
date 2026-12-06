@@ -30,13 +30,13 @@ function ShopForm({ initialValues, submitLabel, onSubmit, onCancel }: ShopFormPr
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
+    <form className="form" onSubmit={handleSubmit}>
+      <div className="form-field">
         <label htmlFor="shop-name">Pavadinimas</label>
         <input id="shop-name" type="text" value={name} onChange={(e) => setName(e.target.value)} required />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="shop-description">Aprašymas</label>
         <textarea
           id="shop-description"
@@ -47,7 +47,7 @@ function ShopForm({ initialValues, submitLabel, onSubmit, onCancel }: ShopFormPr
         />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="shop-email">Kontaktinis el. paštas</label>
         <input
           id="shop-email"
@@ -58,7 +58,7 @@ function ShopForm({ initialValues, submitLabel, onSubmit, onCancel }: ShopFormPr
         />
       </div>
 
-      <div>
+      <div className="form-field">
         <label htmlFor="shop-phone">Telefonas</label>
         <input
           id="shop-phone"
@@ -70,14 +70,20 @@ function ShopForm({ initialValues, submitLabel, onSubmit, onCancel }: ShopFormPr
         />
       </div>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
 
-      <button type="submit" disabled={submitting}>
-        {submitting ? 'Saugoma...' : submitLabel}
-      </button>{' '}
-      <button type="button" onClick={onCancel}>
-        Atšaukti
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="button button--primary" disabled={submitting}>
+          {submitting ? 'Saugoma...' : submitLabel}
+        </button>
+        <button type="button" className="button button--secondary" onClick={onCancel}>
+          Atšaukti
+        </button>
+      </div>
     </form>
   )
 }

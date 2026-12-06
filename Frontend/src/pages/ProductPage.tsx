@@ -81,68 +81,99 @@ function ProductPage() {
 
   if (productError) {
     return (
-      <section>
-        <p role="alert">{productError}</p>
-        <Link to={`/shops/${shopId}`}>Grįžti į parduotuvę</Link>
+      <section className="empty-state">
+        <p className="notice notice--error" role="alert">
+          {productError}
+        </p>
+        <Link to={`/shops/${shopId}`} className="button button--primary">
+          Grįžti į parduotuvę
+        </Link>
       </section>
     )
   }
 
   if (!product) {
-    return <p>Kraunama...</p>
+    return <p className="loading">Kraunama...</p>
   }
 
   return (
     <section>
-      <Link to={`/shops/${shopId}`}>← Atgal į parduotuvę</Link>
+      <Link to={`/shops/${shopId}`} className="back-link">
+        ← Atgal į parduotuvę
+      </Link>
 
-      <h1>{product.name}</h1>
-      <img src={product.pictureUri} alt={product.name} />
-      <p>
-        <strong>{formatPrice(product.price)}</strong> · {product.quantity > 0 ? `Liko ${product.quantity} vnt.` : 'Išparduota'}
-      </p>
-      <p>{product.description}</p>
+      <div className="product-detail">
+        <img className="product-detail__image" src={product.pictureUri} alt={product.name} />
+        <div>
+          <h1>{product.name}</h1>
+          <p className="product-detail__price">{formatPrice(product.price)}</p>
+          <p>
+            {product.quantity > 0 ? (
+              <span className="badge">Liko {product.quantity} vnt.</span>
+            ) : (
+              <span className="badge badge--muted">Išparduota</span>
+            )}
+          </p>
+          <p>{product.description}</p>
+        </div>
+      </div>
 
-      <h2>Atsiliepimai</h2>
+      <div className="page-header section-title">
+        <h2>Atsiliepimai</h2>
+        {user && (
+          <button type="button" className="button button--primary" onClick={openCreate}>
+            + Rašyti atsiliepimą
+          </button>
+        )}
+      </div>
 
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error}</p>}
-
-      {user ? (
-        <button type="button" onClick={openCreate}>
-          Rašyti atsiliepimą
-        </button>
-      ) : (
+      {!user && (
         <p>
           <Link to="/login">Prisijunkite</Link>, kad galėtumėte parašyti atsiliepimą.
         </p>
       )}
 
-      <div>
-        <label htmlFor="min-rating">Įvertinimas nuo</label>{' '}
-        <select id="min-rating" value={minRating ?? ''} onChange={(e) => handleMinRating(e.target.value)}>
-          <option value="">Visi</option>
-          <option value="5">★★★★★</option>
-          <option value="4">★★★★ ir daugiau</option>
-          <option value="3">★★★ ir daugiau</option>
-          <option value="2">★★ ir daugiau</option>
-        </select>
+      {message && (
+        <p className="notice notice--success" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <div className="toolbar">
+        <div className="toolbar__field toolbar__field--medium">
+          <label htmlFor="min-rating">Įvertinimas nuo</label>
+          <select id="min-rating" value={minRating ?? ''} onChange={(e) => handleMinRating(e.target.value)}>
+            <option value="">Visi</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★ ir daugiau</option>
+            <option value="3">★★★ ir daugiau</option>
+            <option value="2">★★ ir daugiau</option>
+          </select>
+        </div>
       </div>
 
-      {!result && !error && <p>Kraunama...</p>}
+      {!result && !error && <p className="loading">Kraunama...</p>}
 
-      {result && result.items.length === 0 && <p>Atsiliepimų nėra.</p>}
+      {result && result.items.length === 0 && <p className="empty-state">Atsiliepimų nėra.</p>}
 
-      {result &&
-        result.items.map((review) => (
-          <ReviewCard
-            key={review.id}
-            review={review}
-            canManage={canManageReview(user, review)}
-            onEdit={openEdit}
-            onDelete={setDeletingReview}
-          />
-        ))}
+      {result && result.items.length > 0 && (
+        <div className="review-list">
+          {result.items.map((review) => (
+            <ReviewCard
+              key={review.id}
+              review={review}
+              canManage={canManageReview(user, review)}
+              onEdit={openEdit}
+              onDelete={setDeletingReview}
+            />
+          ))}
+        </div>
+      )}
 
       {result && <Pagination page={result.page} totalPages={result.totalPages} onChange={setPage} />}
 

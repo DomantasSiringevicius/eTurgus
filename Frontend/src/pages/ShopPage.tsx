@@ -82,56 +82,76 @@ function ShopPage() {
 
   if (shopError) {
     return (
-      <section>
-        <p role="alert">{shopError}</p>
-        <Link to="/">Grįžti į parduotuves</Link>
+      <section className="empty-state">
+        <p className="notice notice--error" role="alert">
+          {shopError}
+        </p>
+        <Link to="/" className="button button--primary">
+          Grįžti į parduotuves
+        </Link>
       </section>
     )
   }
 
   if (!shop) {
-    return <p>Kraunama...</p>
+    return <p className="loading">Kraunama...</p>
   }
 
   const canManage = canManageShop(user, shop)
 
   return (
     <section>
-      <Link to="/">← Visos parduotuvės</Link>
+      <Link to="/" className="back-link">
+        ← Visos parduotuvės
+      </Link>
 
-      <h1>{shop.name}</h1>
-      <p>{shop.description}</p>
-      <p>
-        {shop.contactEmail} · {shop.contactPhone}
-      </p>
+      <div className="shop-hero">
+        <h1>{shop.name}</h1>
+        <p>{shop.description}</p>
+        <p className="shop-hero__contacts">
+          {shop.contactEmail} · {shop.contactPhone}
+        </p>
+      </div>
 
-      <h2>Prekės</h2>
+      <div className="page-header">
+        <h2>Prekės</h2>
+        {canManage && (
+          <button type="button" className="button button--primary" onClick={openCreate}>
+            + Nauja prekė
+          </button>
+        )}
+      </div>
 
-      {message && <p role="status">{message}</p>}
-      {error && <p role="alert">{error}</p>}
-
-      {canManage && (
-        <button type="button" onClick={openCreate}>
-          Nauja prekė
-        </button>
+      {message && (
+        <p className="notice notice--success" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p className="notice notice--error" role="alert">
+          {error}
+        </p>
       )}
 
       <ProductFilters onApply={handleFilters} />
 
-      {!result && !error && <p>Kraunama...</p>}
+      {!result && !error && <p className="loading">Kraunama...</p>}
 
-      {result && result.items.length === 0 && <p>Prekių nerasta.</p>}
+      {result && result.items.length === 0 && <p className="empty-state">Prekių nerasta.</p>}
 
-      {result &&
-        result.items.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            canManage={canManage}
-            onEdit={openEdit}
-            onDelete={setDeletingProduct}
-          />
-        ))}
+      {result && result.items.length > 0 && (
+        <div className="card-grid">
+          {result.items.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              canManage={canManage}
+              onEdit={openEdit}
+              onDelete={setDeletingProduct}
+            />
+          ))}
+        </div>
+      )}
 
       {result && <Pagination page={result.page} totalPages={result.totalPages} onChange={setPage} />}
 
